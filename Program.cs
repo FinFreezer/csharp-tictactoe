@@ -62,15 +62,8 @@
 
         static void ProcessBoardState(ref BoardIndex[] positions, int index, bool playerOneTurn)
         {
-            if (playerOneTurn)
-            {
-                positions[index].Chosen = true;
-                positions[index].ToDraw = 'X';
-            } else
-            {
-                positions[index].Chosen = true;
-                positions[index].ToDraw = 'O';
-            }
+            positions[index].Chosen = true;
+            positions[index].ToDraw = playerOneTurn ? 'X' : 'O';
         }
 
         //Reads the chosen position, returns the array index (Slot - 1)
@@ -136,7 +129,7 @@
                 System.Environment.Exit(0);
             }
         }
-        
+
         static bool ProcessColumns(BoardIndex[] positions, out char winningChar)
         {
             winningChar = positions[0].ToDraw;
