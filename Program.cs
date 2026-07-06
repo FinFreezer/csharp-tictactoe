@@ -16,7 +16,6 @@
         }
         static void  Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
             GameLoop();
         }
 
@@ -52,7 +51,6 @@
                 BoardIndex BoardSlot = new BoardIndex(i+1, false, newChar);
                 positions[i] = BoardSlot;
             }
-            System.Console.WriteLine(positions[0].Slot);
         }
 
         static void ProcessTurn(ref BoardIndex[] positions, ref bool playerOneTurn)
@@ -60,7 +58,6 @@
                 int chosenIdx = ReadPosition(positions);
                 ProcessBoardState(ref positions, chosenIdx, playerOneTurn);
                 playerOneTurn = !playerOneTurn;
-
         }
 
         static void ProcessBoardState(ref BoardIndex[] positions, int index, bool playerOneTurn)
@@ -106,40 +103,23 @@
             bool freeSpaces = false;
             if (ProcessColumns(positions, out char winningChar))
             {
-                if (winningChar == 'X')  {
-                    System.Console.WriteLine("Player One victory!");
-                    System.Environment.Exit(0);
-                } else
-                {
-                    System.Console.WriteLine("Player Two victory!");
-                    System.Environment.Exit(0);
-                }
+                string winner = winningChar == 'X' ? "Player One victory!" : "Player Two victory!";
+                System.Console.WriteLine(winner);
+                System.Environment.Exit(0);
             }
 
             if (ProcessRows(positions, out winningChar))
             {
-                if (winningChar == 'X')
-                {
-                    System.Console.WriteLine("Player One victory!");
-                    System.Environment.Exit(0);
-                } else
-                {
-                    System.Console.WriteLine("Player Two victory!");
-                    System.Environment.Exit(0);
-                }
+                string winner = winningChar == 'X' ? "Player One victory!" : "Player Two victory!";
+                System.Console.WriteLine(winner);
+                System.Environment.Exit(0);
             }
 
             if (ProcessDiagonals(positions, out winningChar))
             {
-                if (winningChar == 'X')
-                {
-                    System.Console.WriteLine("Player One victory!");
-                    System.Environment.Exit(0);
-                } else
-                {
-                    System.Console.WriteLine("Player Two victory!");
-                    System.Environment.Exit(0);
-                }
+                string winner = winningChar == 'X' ? "Player One victory!" : "Player Two victory!";
+                System.Console.WriteLine(winner);
+                System.Environment.Exit(0);
             }
 
             foreach (BoardIndex Slot in positions)
@@ -147,6 +127,7 @@
                 if (Slot.Chosen == false)
                 {
                     freeSpaces = true;
+                    break;
                 }
             }
             if (!freeSpaces)
@@ -155,6 +136,7 @@
                 System.Environment.Exit(0);
             }
         }
+        
         static bool ProcessColumns(BoardIndex[] positions, out char winningChar)
         {
             winningChar = positions[0].ToDraw;
