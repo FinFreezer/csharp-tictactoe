@@ -3,13 +3,11 @@
     {
         public struct BoardIndex
         {
-            public int Slot;
             public bool Chosen;
             public char ToDraw;
 
             public BoardIndex(int slot, bool chosen, char toDraw)
             {
-                Slot = slot;
                 Chosen = chosen;
                 ToDraw = toDraw;
             }
